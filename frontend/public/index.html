@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reco — Reconciliation &amp; Failure Triage Copilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="rail">
+    <div class="brand">
+      <div class="seal">R</div>
+      <div class="brand-text">
+        <span class="name">Reco</span>
+        <span class="tag">Ops Ledger</span>
+      </div>
+    </div>
+    <nav>
+      <div class="navbtn active" data-tab="overview"><span class="dot"></span>Overview</div>
+      <div class="navbtn" data-tab="recon"><span class="dot"></span>Reconciliation</div>
+      <div class="navbtn" data-tab="triage"><span class="dot"></span>Failure triage</div>
+    </nav>
+    <div class="foot">
+      SETTLEMENT WINDOW<br>
+      <span id="today-date"></span><br><br>
+      3 SOURCES LINKED
+      <div class="status" id="api-status"><span class="led"></span><span id="api-status-text">checking API…</span></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- OVERVIEW -->
+    <div class="tabpane active" id="tab-overview">
+      <header class="page">
+        <div class="eyebrow">Daily close · Ops copilot</div>
+        <h1>Today's ledger, at a glance</h1>
+        <p>Reco cross-checks Razorpay settlements against your bank credits and order records, then triages failed payments by root cause — so your team reviews exceptions, not spreadsheets.</p>
+      </header>
+      <div class="stats" id="overview-stats"></div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>What needs your attention</h2>
+            <div class="desc">Auto-sorted by exceptions first</div>
+          </div>
+        </div>
+        <div id="overview-list"></div>
+      </div>
+    </div>
+
+    <!-- RECONCILIATION -->
+    <div class="tabpane" id="tab-recon">
+      <header class="page">
+        <div class="eyebrow">Three-way match</div>
+        <h1>Reconciliation</h1>
+        <p>Matching Razorpay settlement records against bank credit lines and internal order data. Fee deductions are auto-resolved by rule; everything else gets an AI-written explanation from the backend.</p>
+      </header>
+      <div class="error-banner" id="recon-error"></div>
+      <div class="stats" id="recon-stats"></div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Transaction ledger</h2>
+            <div class="desc" id="recon-desc">loading…</div>
+          </div>
+          <div class="card-actions">
+            <button class="ghost" id="btn-recon-reset">New day</button>
+            <button class="primary" id="btn-explain">
+              <span class="spin"></span>
+              <span class="label">Explain mismatches with AI</span>
+            </button>
+          </div>
+        </div>
+        <div class="scrollx">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th><th>UTR</th><th>Order amt</th><th>Settled amt</th><th>Bank credit</th><th>Status</th><th>Explanation</th>
+              </tr>
+            </thead>
+            <tbody id="recon-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRIAGE -->
+    <div class="tabpane" id="tab-triage">
+      <header class="page">
+        <div class="eyebrow">Failed payments</div>
+        <h1>Failure triage</h1>
+        <p>Groups today's failed transactions by likely root cause, and drafts the ops action or customer message for each cluster — the analysis a human would spend twenty minutes doing in Slack.</p>
+      </header>
+      <div class="error-banner" id="triage-error"></div>
+      <div class="stats" id="triage-stats"></div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Failed transactions</h2>
+            <div class="desc" id="triage-desc">loading…</div>
+          </div>
+          <div class="card-actions">
+            <button class="ghost" id="btn-triage-reset">New day</button>
+            <button class="primary" id="btn-cluster">
+              <span class="spin"></span>
+              <span class="label">Cluster &amp; triage with AI</span>
+            </button>
+          </div>
+        </div>
+        <div class="scrollx">
+          <table>
+            <thead>
+              <tr><th>Txn ID</th><th>Bank</th><th>Method</th><th>Amount</th><th>Error code</th><th>Time</th></tr>
+            </thead>
+            <tbody id="triage-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="cluster-card" style="display:none;">
+        <div class="card-head">
+          <div>
+            <h2>Root-cause clusters</h2>
+            <div class="desc">From the last triage run</div>
+          </div>
+        </div>
+        <div class="clusters" id="clusters-body"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="stamp" id="stamp">Reviewed</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
